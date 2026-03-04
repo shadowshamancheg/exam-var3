@@ -1,19 +1,33 @@
 cmake_minimum_required(VERSION 3.14)
-project(example)
+project(example_hw_repo)
+
+# Set C++26 standard globally
+set(CMAKE_CXX_STANDARD 26)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# MSVC-specific settings
+if(MSVC)
+  add_compile_options(/W4 /utf-8)
+  # For GoogleTest: prevent overriding the parent project's compiler/linker settings
+  set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+else()
+  add_compile_options(-Wall -Wextra -Wpedantic)
+endif()
 
 include(FetchContent)
 FetchContent_Declare(
   googletest
   GIT_REPOSITORY https://github.com/google/googletest.git
-  GIT_TAG        release-1.10.0
+  GIT_TAG        v1.14.0
 )
 FetchContent_MakeAvailable(googletest)
 
-set(CMAKE_CXX_STANDARD 11)
-set(TEST_NAME ${PROJECT_NAME}_tests)
-add_executable(${TEST_NAME} example_test.cpp)
-target_link_libraries(${TEST_NAME} gtest_main)
-
 enable_testing()
 include(GoogleTest)
-gtest_discover_tests(${TEST_NAME})
+# glob all directories ending with _hw and add each as a subdirectory
+file(GLOB hw_dirs RELATIVE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/*_hw)
+message("hw_dirs: ${hw_dirs}")
+foreach(hw_dir ${hw_dirs})
+  add_subdirectory(${hw_dir})
+endforeach()

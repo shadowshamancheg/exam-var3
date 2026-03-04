@@ -1,0 +1,5 @@
+file(GLOB_RECURSE SOURCES "*.cpp" "*.hpp" "*.h" "*.c")
+message(STATUS "variant_01_hw SOURCES: ${SOURCES}")
+add_executable(variant_01_hw_1 ${SOURCES})
+gtest_discover_tests(variant_01_hw_1)
+target_link_libraries(variant_01_hw_1 gtest_main)
