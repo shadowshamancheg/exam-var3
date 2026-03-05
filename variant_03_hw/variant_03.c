@@ -5,8 +5,6 @@
 #include "variant_03.h"
 
 int my_strcmp(const char *a, const char *b) {
-  (void)a;
-  (void)b;
    for(int i = 0; a[i]!='\0' || b[i]!='\0';i++){
   if(a[i]==b[i]) continue;
   if((a[i]-'0')>(b[i]-'0')){return 1;} else {return -1;}
